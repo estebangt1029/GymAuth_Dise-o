@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Logros</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP BAR */
+.topbar{
+  background:#0b1024;
+  padding:16px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{
+  background:none;
+  border:none;
+  color:white;
+  font-size:22px;
+  cursor:pointer;
+}
+.level{color:var(--muted);font-size:13px;}
+
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+  border-right:1px solid rgba(255,255,255,.05);
+}
+.sidebar h3{
+  color:var(--primary);
+  margin-bottom:20px;
+}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:8px;
+  color:var(--text);
+  text-decoration:none;
+  border-radius:12px;
+  font-size:14px;
+}
+.sidebar a:hover{background:#0d1220;}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  z-index:10;
+}
+
+
+/* STREAK */
+.streak{
+  margin:20px;
+  padding:18px;
+  border-radius:18px;
+  background:linear-gradient(135deg,var(--accent),#8b5cf6);
+  text-align:center;
+  font-weight:600;
+}
+
+/* CATEGORY */
+.category{
+  margin:14px 20px;
+  background:var(--card);
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.05);
+  overflow:hidden;
+}
+.category h3{
+  padding:18px;
+  background:#0b1024;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  font-size:15px;
+}
+.category-content{
+  display:none;
+  padding:18px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:14px;
+}
+.badge{
+  background:#111827;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.badge h4{color:var(--primary);font-size:13px;}
+.badge p{font-size:11px;color:var(--muted);}
+.locked{opacity:.35;filter:grayscale(1);}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>🏅 Logros</h2>
+  <span class="level">Nivel 6</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="progress.html">📊 Progreso</a>
+  <a href="workouts.html">🏋 Entrenos</a>
+  <a href="ranking.html">🏆 Ranking</a>
+  <a href="achievements.html" class="active">🏅 Logros</a>
+  <a href="profile.html">👤 Perfil</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+
+<div class="streak">
+🔥 Racha activa: <b>5 días consecutivos</b>
+</div>
+
+<!-- FUERZA -->
+<div class="category">
+<h3 onclick="toggle(this)">💪 Fuerza <span>+</span></h3>
+<div class="category-content">
+<div class="grid">
+
+<div class="badge"><h4>Bench 30kg</h4><p>Primer Empuje</p></div>
+<div class="badge"><h4>Bench 50kg</h4><p>Bench Iniciado</p></div>
+<div class="badge"><h4>Bench 70kg</h4><p>Bench Intermedio</p></div>
+<div class="badge"><h4>Bench 90kg</h4><p>Bench Avanzado</p></div>
+<div class="badge locked"><h4>Bench 110kg</h4><p>Bench Elite</p></div>
+<div class="badge locked"><h4>Bench 150kg</h4><p>Bench Legendario</p></div>
+<div class="badge locked"><h4>Bench 180kg</h4><p>Titán del Pecho</p></div>
+
+<div class="badge"><h4>Squat 80kg</h4><p>Base de Piernas</p></div>
+<div class="badge"><h4>Squat 120kg</h4><p>Piernas Fuertes</p></div>
+<div class="badge locked"><h4>Squat 200kg</h4><p>Squat Elite</p></div>
+<div class="badge locked"><h4>Squat 260kg</h4><p>Squat Legendario</p></div>
+<div class="badge locked"><h4>Squat 300kg</h4><p>Coloso</p></div>
+
+<div class="badge"><h4>Deadlift 100kg</h4><p>Deadlift Iniciado</p></div>
+<div class="badge"><h4>Deadlift 140kg</h4><p>Deadlift Intermedio</p></div>
+<div class="badge locked"><h4>Deadlift 220kg</h4><p>Deadlift Elite</p></div>
+<div class="badge locked"><h4>Deadlift 280kg</h4><p>Deadlift Legendario</p></div>
+<div class="badge locked"><h4>Deadlift 320kg</h4><p>Motor Humano</p></div>
+
+<div class="badge locked"><h4>Total 700kg</h4><p>Guerrero Total</p></div>
+<div class="badge locked"><h4>Total 1200kg</h4><p>Élite Total</p></div>
+<div class="badge locked"><h4>Total 1800kg</h4><p>Dios del Hierro</p></div>
+
+</div>
+</div>
+</div>
+
+<!-- PROGRESO -->
+<div class="category">
+<h3 onclick="toggle(this)">📈 Progreso <span>+</span></h3>
+<div class="category-content">
+<div class="grid">
+<div class="badge"><h4>+5%</h4><p>Primer Cambio</p></div>
+<div class="badge"><h4>+10%</h4><p>Mejora Visible</p></div>
+<div class="badge"><h4>+20%</h4><p>Transformación</p></div>
+<div class="badge locked"><h4>+50%</h4><p>Metamorfosis</p></div>
+<div class="badge locked"><h4>+75%</h4><p>Renacimiento</p></div>
+<div class="badge locked"><h4>+100%</h4><p>Overdrive</p></div>
+<div class="badge locked"><h4>+150%</h4><p>Proyecto Dios</p></div>
+</div>
+</div>
+</div>
+
+<!-- COMPOSICIÓN -->
+<div class="category">
+<h3 onclick="toggle(this)">⚖️ Composición Corporal <span>+</span></h3>
+<div class="category-content">
+<div class="grid">
+<div class="badge"><h4>+3kg</h4><p>Subiendo masa</p></div>
+<div class="badge"><h4>+6kg</h4><p>Modo Bulk</p></div>
+<div class="badge locked"><h4>+10kg</h4><p>Bulk Bestia</p></div>
+<div class="badge locked"><h4>+15kg</h4><p>Mutación</p></div>
+
+<div class="badge"><h4>-5%</h4><p>Más marcado</p></div>
+<div class="badge"><h4>-10%</h4><p>Definición</p></div>
+<div class="badge locked"><h4>-20%</h4><p>Esculpido</p></div>
+<div class="badge locked"><h4>-25%</h4><p>Físico de revista</p></div>
+</div>
+</div>
+</div>
+
+<!-- CONSTANCIA -->
+<div class="category">
+<h3 onclick="toggle(this)">📅 Constancia <span>+</span></h3>
+<div class="category-content">
+<div class="grid">
+<div class="badge"><h4>5</h4><p>Empezaste</p></div>
+<div class="badge"><h4>30</h4><p>Disciplina</p></div>
+<div class="badge"><h4>60</h4><p>Persistente</p></div>
+<div class="badge locked"><h4>200</h4><p>Máquina</p></div>
+<div class="badge locked"><h4>365</h4><p>Estilo de vida</p></div>
+<div class="badge locked"><h4>600</h4><p>Devoto del hierro</p></div>
+</div>
+</div>
+</div>
+
+<!-- RACHA -->
+<div class="category">
+<h3 onclick="toggle(this)">🔥 Racha <span>+</span></h3>
+<div class="category-content">
+<div class="grid">
+<div class="badge"><h4>5 días</h4><p>Racha corta</p></div>
+<div class="badge"><h4>15 días</h4><p>Racha sólida</p></div>
+<div class="badge"><h4>30 días</h4><p>Racha fuerte</p></div>
+<div class="badge locked"><h4>180 días</h4><p>Racha brutal</p></div>
+<div class="badge locked"><h4>365 días</h4><p>Racha divina</p></div>
+</div>
+</div>
+</div>
+
+<!-- ÉPICOS -->
+<div class="category">
+<h3 onclick="toggle(this)">🧬 Épicos <span>+</span></h3>
+<div class="category-content">
+<div class="grid">
+<div class="badge locked"><h4>Iron Body</h4><p>600kg total</p></div>
+<div class="badge locked"><h4>Bestia Total</h4><p>1500kg total</p></div>
+<div class="badge locked"><h4>Titan</h4><p>2000kg total</p></div>
+<div class="badge locked"><h4>Superhumano</h4><p>2500kg total</p></div>
+<div class="badge locked"><h4>Máquina Humana</h4><p>365 días activos</p></div>
+<div class="badge locked"><h4>Proyecto Olimpo</h4><p>Bench 180 / Squat 300 / Deadlift 320</p></div>
+</div>
+</div>
+</div>
+
+<script>
+function toggle(el){
+  const box=el.nextElementSibling;
+  const open=box.style.display==="block";
+  box.style.display=open?"none":"block";
+  el.querySelector("span").innerText=open?"+":"−";
+}
+
+function toggleMenu(){
+  let s=document.getElementById("sidebar");
+  let o=document.getElementById("overlay");
+  let open=s.style.left==="0px";
+
+  s.style.left=open?"-260px":"0px";
+  o.style.display=open?"none":"block";
+}
+</script>
+
+</body>
+</html>

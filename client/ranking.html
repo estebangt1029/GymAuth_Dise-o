@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Rankings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* HEADER */
+.header{
+  padding:16px 20px;
+  background:linear-gradient(90deg,#05060b,#0b1024);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.menu-btn{
+  font-size:22px;
+  color:var(--primary);
+  cursor:pointer;
+}
+
+.header h2{
+  color:var(--primary);
+  font-size:18px;
+}
+
+.page-title{
+  color:var(--accent);
+  font-size:14px;
+  font-weight:600;
+}
+
+
+
+/* TABS */
+.tabs{
+  display:flex;
+  overflow-x:auto;
+  background:#0b1024;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.tabs button{
+  flex:none;
+  background:none;
+  border:none;
+  padding:14px 16px;
+  color:var(--muted);
+  font-size:13px;
+  white-space:nowrap;
+}
+.tabs .active{
+  color:var(--primary);
+  border-bottom:2px solid var(--primary);
+}
+
+/* LIST */
+.section{padding:20px;}
+.user{
+  display:flex;
+  justify-content:space-between;
+  background:var(--card);
+  padding:16px;
+  border-radius:14px;
+  margin-bottom:12px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.me{
+  border:1px solid var(--primary);
+  box-shadow:0 0 12px rgba(0,245,160,.3);
+}
+
+/* MENU */
+.menu{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:#0b1024;
+  padding:20px;
+  transition:.3s;
+  z-index:10;
+}
+.menu a{
+  display:block;
+  color:var(--text);
+  text-decoration:none;
+  padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.menu.show{left:0;}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+}
+.overlay.show{display:block;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="left">
+    <span class="menu-btn" onclick="openMenu()">☰</span>
+  </div>
+    <h2>Ranking</h2>
+
+</div>
+
+
+
+<div class="tabs">
+  <button class="active" onclick="show('general',this)">General</button>
+  <button onclick="show('fuerza',this)">Fuerza</button>
+  <button onclick="show('constancia',this)">Constancia</button>
+  <button onclick="show('progreso',this)">Progreso</button>
+  <button onclick="show('semanal',this)">Semanal</button>
+  <button onclick="show('mensual',this)">Mensual</button>
+  <button onclick="show('elite',this)">Élite</button>
+  <button onclick="show('volumen',this)">Volumen</button>
+</div>
+
+<div class="section" id="general">
+  <div class="user">1. Ana <span>98%</span></div>
+  <div class="user me">2. Tú <span>78%</span></div>
+  <div class="user">3. Diego <span>72%</span></div>
+  <div class="user">4. Laura <span>68%</span></div>
+</div>
+
+<div class="section" id="fuerza" style="display:none">
+  <div class="user">1. Diego <span>920 kg</span></div>
+  <div class="user me">2. Tú <span>860 kg</span></div>
+  <div class="user">3. Ana <span>810 kg</span></div>
+</div>
+
+<div class="section" id="constancia" style="display:none">
+  <div class="user">1. Ana <span>74 días</span></div>
+  <div class="user me">2. Tú <span>35 días</span></div>
+  <div class="user">3. Laura <span>29 días</span></div>
+</div>
+
+<div class="section" id="progreso" style="display:none">
+  <div class="user me">1. Tú <span>+42%</span></div>
+  <div class="user">2. Diego <span>+33%</span></div>
+  <div class="user">3. Ana <span>+25%</span></div>
+</div>
+
+<div class="section" id="semanal" style="display:none">
+  <div class="user">1. Laura <span>6 entrenos</span></div>
+  <div class="user me">2. Tú <span>5 entrenos</span></div>
+  <div class="user">3. Diego <span>4 entrenos</span></div>
+</div>
+
+<div class="section" id="mensual" style="display:none">
+  <div class="user me">1. Tú <span>22 entrenos</span></div>
+  <div class="user">2. Ana <span>20</span></div>
+  <div class="user">3. Diego <span>18</span></div>
+</div>
+
+<div class="section" id="elite" style="display:none">
+  <div class="user">Ana <span>🔥 800kg / 90 días</span></div>
+  <div class="user me">Tú <span>🔥 860kg / 35 días</span></div>
+</div>
+
+<div class="section" id="volumen" style="display:none">
+  <div class="user">Diego <span>42,000 kg</span></div>
+  <div class="user me">Tú <span>38,200 kg</span></div>
+  <div class="user">Ana <span>36,100 kg</span></div>
+</div>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="progress.html">📊 Progreso</a>
+  <a href="workouts.html">🏋 Rutinas</a>
+  <a href="ranking.html">🏆 Rankings</a>
+  <a href="achievements.html">🏅 Logros</a>
+  <a href="profile.html">👤 Perfil</a>
+</div>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function openMenu(){
+  menu.classList.add("show");
+  overlay.classList.add("show");
+}
+function closeMenu(){
+  menu.classList.remove("show");
+  overlay.classList.remove("show");
+}
+</script>
+
+</body>
+</html>

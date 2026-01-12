@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Entrenamiento</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+input{
+  width:100%;
+  background:#111827;
+  border:none;
+  border-radius:10px;
+  padding:12px;
+  color:white;
+}
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn{
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  border:none;
+  padding:14px;
+  border-radius:12px;
+  font-weight:bold;
+  width:100%;
+}
+.exercise{
+  background:#111827;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+}
+.history{
+  font-size:13px;
+  color:var(--muted);
+  padding:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Entreno de hoy</h2>
+  <span>🔥</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="progress.html">📊 Progreso</a>
+  <a class="active">🏋 Entrenos</a>
+  <a href="ranking.html">🏆 Ranking</a>
+  <a href="achievements.html">🏅 Logros</a>
+  <a href="profile.html">👤 Perfil</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<div class="card">
+  <h3>➕ Añadir ejercicio</h3>
+  <input id="ex" type="text" placeholder="Ejercicio (Ej: Bench Press, Curl bíceps…)">
+
+  <div class="row">
+    <input id="kg" type="number" placeholder="Kg">
+    <input id="reps" type="number" placeholder="Reps">
+    <input id="sets" type="number" placeholder="Sets">
+  </div>
+
+  <br>
+  <button class="btn" onclick="add()">Agregar</button>
+</div>
+
+<div class="card">
+  <h3>📋 Entrenamiento de hoy</h3>
+  <div id="list"></div>
+</div>
+
+<div class="card">
+  <button class="btn" onclick="save()">💾 Guardar Entreno</button>
+  <p class="history" id="msg"></p>
+</div>
+
+<div class="card">
+  <h3>📅 Historial</h3>
+  <div id="history"></div>
+</div>
+
+</div>
+
+<script>
+let workout=[]
+let history={}
+
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+
+function add(){
+  if(!ex.value||!kg.value||!reps.value||!sets.value)return
+  workout.push({
+    ex:ex.value,
+    kg:kg.value,
+    reps:reps.value,
+    sets:sets.value
+  })
+  render()
+  kg.value=reps.value=sets.value=""
+}
+
+function render(){
+  list.innerHTML=""
+  workout.forEach((e,i)=>{
+    list.innerHTML+=`
+      <div class="exercise">
+        <span>${e.ex} — ${e.kg}kg x ${e.reps} (${e.sets})</span>
+        <span onclick="del(${i})">❌</span>
+      </div>`
+  })
+}
+
+function del(i){
+  workout.splice(i,1)
+  render()
+}
+
+function save(){
+  if(workout.length==0)return
+  let date=new Date().toLocaleDateString()
+  history[date]=[...(history[date]||[]),...workout]
+
+  console.log("ENVIAR A N8N", {date,workout})
+
+  workout=[]
+  render()
+  renderHistory()
+  msg.innerText="🔥 Entreno guardado y añadido al historial"
+}
+
+function renderHistory(){
+  historyDiv.innerHTML=""
+  for(let d in history){
+    let html=`<h4 style="margin-top:10px">${d}</h4>`
+    history[d].forEach(e=>{
+      html+=`<div class="history">${e.ex} — ${e.kg}kg x ${e.reps} (${e.sets})</div>`
+    })
+    historyDiv.innerHTML+=html
+  }
+}
+
+const historyDiv=document.getElementById("history")
+</script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Perfil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOPBAR */
+.topbar{
+  background:#0b1024;
+  padding:16px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.menu-btn{background:none;border:none;color:white;font-size:22px;}
+.topbar h2{color:var(--primary);}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar a:hover{background:#0d1220;}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  z-index:10;
+}
+
+/* PROFILE */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.05);
+  text-align:center;
+}
+.avatar{
+  width:90px;height:90px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#8b5cf6);
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:36px;
+}
+.info{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.field{
+  background:#111827;
+  padding:14px;
+  border-radius:12px;
+}
+.progress{
+  margin-top:10px;
+  background:#111827;
+  border-radius:12px;
+  overflow:hidden;
+}
+.progress span{
+  display:block;height:10px;
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+}
+.btn{
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  border:none;
+  padding:16px;
+  width:100%;
+  border-radius:14px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Perfil</h2>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="progress.html">📊 Progreso</a>
+  <a href="workouts.html">🏋 Entrenos</a>
+  <a href="ranking.html">🏆 Ranking</a>
+  <a href="achievements.html">🏅 Logros</a>
+  <a class="active">👤 Perfil</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<div class="card">
+  <div class="avatar">C</div>
+  <h3>Carlos</h3>
+  <p style="color:var(--muted)">Objetivo: Ganar masa muscular</p>
+  <div class="progress"><span style="width:68%"></span></div>
+  <small>Progreso hacia tu meta</small>
+</div>
+
+<div class="card info">
+  <div class="field">Altura<br><b>1.75 m</b></div>
+  <div class="field">Peso Inicial<br><b>70 kg</b></div>
+  <div class="field">Peso Actual<br><b>74.2 kg</b></div>
+  <div class="field">IMC<br><b>24.2</b></div>
+</div>
+
+<div class="card info">
+  <div class="field">Bench<br><b>90 kg</b></div>
+  <div class="field">Squat<br><b>140 kg</b></div>
+  <div class="field">Deadlift<br><b>180 kg</b></div>
+  <div class="field">Fuerza total<br><b>410 kg</b></div>
+</div>
+
+<div class="card">
+  <button class="btn">Editar Perfil</button>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+  let s=document.getElementById("sidebar");
+  let o=document.getElementById("overlay");
+  let open=s.style.left==="0px";
+  s.style.left=open?"-260px":"0px";
+  o.style.display=open?"none":"block";
+}
+</script>
+
+</body>
+</html>

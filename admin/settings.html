@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;height:100%;width:260px;
+  background:#070b18;padding:20px;transition:.3s;z-index:10;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;padding:14px;border-radius:12px;
+  margin-bottom:10px;text-decoration:none;color:var(--text);
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  display:none;z-index:5;
+}
+
+/* UI */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:16px;
+  margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+input{
+  width:100%;
+  background:#111827;
+  border:none;
+  border-radius:10px;
+  padding:12px;
+  color:white;
+  margin-top:6px;
+}
+label{font-size:14px;color:var(--muted)}
+
+.btn{
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  border:none;
+  padding:14px;
+  border-radius:12px;
+  font-weight:bold;
+  width:100%;
+}
+
+/* PLAN */
+.plan{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.badge{
+  background:var(--primary);
+  color:#000;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Settings</h2>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="admin.html">🏠 Dashboard</a>
+  <a href="clients.html">👥 Clientes</a>
+  <a href="stats.html">📊 Stats</a>
+  <a href="automations.html">⚡ Automatizar</a>
+  <a class="active">⚙️ Settings</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<!-- GYM INFO -->
+<div class="card">
+  <h3>🏋 Datos del Gym</h3><br>
+  <label>Nombre del Gym</label>
+  <input value="Elite Gym">
+  <label>WhatsApp</label>
+  <input value="+57 300 123 4567">
+  <label>Email</label>
+  <input value="elitegym@gmail.com">
+</div>
+
+<!-- RULES -->
+<div class="card">
+  <h3>📏 Reglas del sistema</h3><br>
+  <label>Días sin entrenar para alerta</label>
+  <input type="number" value="3">
+  <label>Días para perder racha</label>
+  <input type="number" value="1">
+  <label>Días para marcar como inactivo</label>
+  <input type="number" value="10">
+</div>
+
+<!-- PLAN -->
+<div class="card">
+  <h3>💳 Plan</h3><br>
+  <div class="plan">
+    <div>
+      <b>Plan actual</b><br>
+      <span style="color:var(--muted)">Clientes: 143 / 200</span>
+    </div>
+    <span class="badge">PRO</span>
+  </div>
+  <br>
+  <button class="btn">Mejorar Plan 🚀</button>
+</div>
+
+<button class="btn" onclick="save()">Guardar cambios</button>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+function save(){
+ alert("⚙️ Configuración guardada en GymAuth")
+}
+</script>
+
+</body>
+</html>

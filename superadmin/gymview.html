@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Gym View</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.big{
+  font-size:28px;
+  color:var(--primary);
+  font-weight:bold;
+}
+.label{color:var(--muted);font-size:13px}
+.row{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.badge{
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+}
+.ok{background:#022c22;color:#00f5a0}
+.warn{background:#2b1d05;color:#f59e0b}
+.danger{background:#2b0a0a;color:#ef4444}
+.btn{
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  border:none;
+  padding:12px;
+  border-radius:12px;
+  font-weight:bold;
+  width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Elite Gym</h2>
+  <span class="badge ok">Activo</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="gyms.html" class="active">🏋️ Gyms</a>
+  <a href="users.html">👥 Usuarios</a>
+  <a href="billing.html">💳 Billing</a>
+  <a href="system.html">📊 Sistema</a>
+  <a href="settings.html">⚙️ Configuración</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<!-- Overview -->
+<div class="card">
+  <h3>📊 Estado del Gym</h3><br>
+  <div class="grid">
+    <div>
+      <div class="big">143</div>
+      <div class="label">Usuarios</div>
+    </div>
+    <div>
+      <div class="big">$199</div>
+      <div class="label">Plan (Elite)</div>
+    </div>
+    <div>
+      <div class="big">92%</div>
+      <div class="label">Retención</div>
+    </div>
+    <div>
+      <div class="big">8.7</div>
+      <div class="label">Actividad diaria</div>
+    </div>
+  </div>
+</div>
+
+<!-- Billing -->
+<div class="card">
+  <h3>💳 Billing</h3><br>
+  <div class="row">Último pago <span>10 Ene 2026</span></div>
+  <div class="row">Próximo cobro <span>10 Feb 2026</span></div>
+  <div class="row">Estado <span class="badge ok">Al día</span></div>
+  <div class="row">Deuda <span>$0</span></div>
+</div>
+
+<!-- Usage -->
+<div class="card">
+  <h3>📈 Uso</h3><br>
+  <div class="row">Usuarios activos <span>143 / 1000</span></div>
+  <div class="row">Entrenos hoy <span>89</span></div>
+  <div class="row">Mensajes enviados <span>1,240</span></div>
+  <div class="row">Automatizaciones <span>12</span></div>
+</div>
+
+<!-- Risk -->
+<div class="card">
+  <h3>⚠️ Riesgo</h3><br>
+  <div class="row">Clientes inactivos <span>17</span></div>
+  <div class="row">Racha promedio <span>4.2 días</span></div>
+  <div class="row">Churn estimado <span class="badge warn">Medio</span></div>
+</div>
+
+<!-- Actions -->
+<div class="card">
+  <h3>⚙️ Acciones</h3><br>
+  <button class="btn">📨 Enviar mensaje al admin</button><br><br>
+  <button class="btn">🔁 Cambiar plan</button><br><br>
+  <button class="btn" style="background:#ef4444;color:white">⛔ Suspender gym</button>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+</script>
+
+</body>
+</html>

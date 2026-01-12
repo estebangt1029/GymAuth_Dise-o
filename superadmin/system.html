@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --success:#22c55e;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+.big{font-size:28px;color:var(--primary);font-weight:bold}
+.label{color:var(--muted);font-size:13px}
+
+.status{
+  display:flex;
+  justify-content:space-between;
+  padding:12px;
+  border-radius:12px;
+  background:#111827;
+  margin-bottom:10px;
+}
+.ok{color:var(--success)}
+.warn{color:var(--warning)}
+.down{color:var(--danger)}
+
+.log{
+  background:#020617;
+  padding:10px;
+  border-radius:10px;
+  font-size:12px;
+  margin-bottom:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Sistema</h2>
+  <span>SuperAdmin</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="gyms.html">🏋️ Gyms</a>
+  <a href="users.html">👥 Usuarios</a>
+  <a href="billing.html">💳 Billing</a>
+  <a class="active">📊 Sistema</a>
+  <a href="settings.html">⚙️ Configuración</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<div class="grid">
+  <div class="card">
+    <div class="big ok">● Online</div>
+    <div class="label">Servidor principal</div>
+  </div>
+  <div class="card">
+    <div class="big ok">98.9%</div>
+    <div class="label">Uptime (30 días)</div>
+  </div>
+  <div class="card">
+    <div class="big">12,483</div>
+    <div class="label">Requests hoy</div>
+  </div>
+  <div class="card">
+    <div class="big">3</div>
+    <div class="label">Errores críticos</div>
+  </div>
+</div>
+
+<br>
+
+<div class="card">
+  <h3>⚙️ Servicios</h3><br>
+  <div class="status"><span>API</span><span class="ok">Online</span></div>
+  <div class="status"><span>Base de datos</span><span class="ok">Online</span></div>
+  <div class="status"><span>n8n Webhooks</span><span class="warn">Lento</span></div>
+  <div class="status"><span>WhatsApp</span><span class="ok">Conectado</span></div>
+  <div class="status"><span>Email</span><span class="down">Fallo</span></div>
+</div>
+
+<br>
+
+<div class="card">
+  <h3>📜 Logs recientes</h3><br>
+  <div class="log">[18:02] User 2493 login OK</div>
+  <div class="log">[18:04] n8n webhook 504 timeout</div>
+  <div class="log">[18:07] Email service down</div>
+  <div class="log">[18:10] Gym IronHouse marked overdue</div>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+</script>
+
+</body>
+</html>

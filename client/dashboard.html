@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOPBAR */
+.topbar{
+  background:#0b1024;
+  padding:16px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.menu-btn{background:none;border:none;color:white;font-size:22px;}
+.topbar h2{color:var(--primary);}
+.level{color:var(--muted);}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;
+  top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar a:hover{background:#0d1220;}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  z-index:10;
+}
+
+/* STATS */
+.stats{
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.stat{
+  background:var(--card);
+  border-radius:18px;
+  padding:20px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.stat h3{color:var(--primary);font-size:28px;}
+
+/* PROGRESS */
+.section{padding: 25px 15px;}
+.bar{
+  background:#111827;
+  border-radius:14px;
+  overflow:hidden;
+  margin-top:10px;
+}
+.bar span{
+  display:block;
+  height:16px;
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+}
+
+/* LIST */
+.list .item{
+  display:flex;
+  justify-content:space-between;
+  background:var(--card);
+  padding:14px;
+  border-radius:12px;
+  margin-top:10px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.badge{
+  background:#111827;
+  padding:12px;
+  border-radius:12px;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>GymAuth</h2>
+  <span class="level">Nivel 6</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a class="active">🏠 Dashboard</a>
+  <a href="progress.html">📊 Progreso</a>
+  <a href="workouts.html">🏋 Entrenos</a>
+  <a href="ranking.html">🏆 Ranking</a>
+  <a href="achievements.html">🏅 Logros</a>
+  <a href="profile.html">👤 Perfil</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><h3 id="peso">0</h3><p>Peso (kg)</p></div>
+  <div class="stat"><h3 id="fuerza">0</h3><p>Fuerza total</p></div>
+  <div class="stat"><h3 id="asistencia">0%</h3><p>Asistencia</p></div>
+  <div class="stat"><h3 id="rank">#0</h3><p>Ranking</p></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="section">
+  <h3>📈 Progreso mensual</h3>
+  <div class="bar"><span id="barra"></span></div>
+</div>
+
+<!-- OBJETIVO -->
+<div class="section">
+  <h3>🎯 Objetivo activo</h3>
+  <div class="item">
+    <span>Bench Press 100kg</span>
+    <span class="badge">90 / 100</span>
+  </div>
+</div>
+
+<div class="section list">
+  <h3>🏆 Ranking del Gym</h3>
+
+  <div class="item">
+    <span>🥇 Ana</span>
+    <span>98%</span>
+  </div>
+
+  <div class="item" style="border:1px solid var(--primary);">
+    <span>🥈 Tú</span>
+    <span>78%</span>
+  </div>
+
+  <div class="item">
+    <span>🥉 Diego</span>
+    <span>72%</span>
+  </div>
+</div>
+
+
+<!-- LOGROS -->
+<div class="section list">
+  <h3>🏅 Últimos logros</h3>
+  <div class="item"><span>Bench Intermedio</span><span>✔</span></div>
+  <div class="item"><span>Disciplina</span><span>✔</span></div>
+  <div class="item"><span>Racha sólida</span><span>✔</span></div>
+</div>
+
+<script>
+function toggleMenu(){
+  let s=document.getElementById("sidebar");
+  let o=document.getElementById("overlay");
+  let open=s.style.left==="0px";
+  s.style.left=open?"-260px":"0px";
+  o.style.display=open?"none":"block";
+}
+
+let p=70,f=1200,a=85,r=2,prog=78;
+
+setInterval(()=>{
+  if(p<74)p+=.05;
+  if(f<1350)f+=2;
+  peso.innerText=p.toFixed(1);
+  fuerza.innerText=Math.floor(f);
+  asistencia.innerText=a+"%";
+  rank.innerText="#"+r;
+  barra.style.width=prog+"%";
+},60);
+</script>
+
+</body>
+</html>

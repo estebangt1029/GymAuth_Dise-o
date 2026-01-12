@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – SuperAdmin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOPBAR */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.big{
+  font-size:28px;
+  color:var(--primary);
+  font-weight:bold;
+}
+.label{color:var(--muted);font-size:13px}
+
+/* Alerts */
+.alert{
+  background:#111827;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+}
+.alert.danger{border-left:4px solid var(--danger)}
+.alert.warn{border-left:4px solid var(--warning)}
+
+/* List */
+.row{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>GymAuth</h2>
+  <span>SuperAdmin</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a class="active">🏠 Dashboard</a>
+  <a href="gyms.html">🏋️ Gyms</a>
+  <a href="users.html">👥 Usuarios</a>
+  <a href="billing.html">💳 Billing</a>
+  <a href="system.html">📊 Sistema</a>
+  <a href="settings.html">⚙️ Configuración</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+  <!-- Global stats -->
+  <div class="grid">
+    <div class="card">
+      <div class="big" id="gyms">0</div>
+      <div class="label">Gyms activos</div>
+    </div>
+    <div class="card">
+      <div class="big" id="users">0</div>
+      <div class="label">Usuarios totales</div>
+    </div>
+    <div class="card">
+      <div class="big">$<span id="revenue">0</span></div>
+      <div class="label">Ingresos mensuales</div>
+    </div>
+    <div class="card">
+      <div class="big" id="growth">0%</div>
+      <div class="label">Crecimiento</div>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Alerts -->
+  <div class="card">
+    <h3>🚨 Alertas del sistema</h3><br>
+    <div class="alert danger">
+      <span>PowerGym venció su pago</span>
+      <span>💳</span>
+    </div>
+    <div class="alert warn">
+      <span>IronHouse superó límite de usuarios</span>
+      <span>⚠️</span>
+    </div>
+    <div class="alert">
+      <span>Nuevo gym registrado: BeastMode</span>
+      <span>🆕</span>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Top gyms -->
+  <div class="card">
+    <h3>🏆 Top Gyms</h3><br>
+    <div class="row">Elite Gym <span>432 usuarios</span></div>
+    <div class="row">IronHouse <span>388 usuarios</span></div>
+    <div class="row">PowerGym <span>312 usuarios</span></div>
+    <div class="row">BeastMode <span>280 usuarios</span></div>
+  </div>
+
+  <br>
+
+  <!-- Plans -->
+  <div class="card">
+    <h3>💼 Uso por planes</h3><br>
+    <div class="row">Free <span>12 gyms</span></div>
+    <div class="row">Pro <span>21 gyms</span></div>
+    <div class="row">Elite <span>9 gyms</span></div>
+  </div>
+
+</div>
+
+<script>
+let g=42,u=6420,r=18900,c=18
+
+setInterval(()=>{
+  gyms.innerText=g
+  users.innerText=u
+  revenue.innerText=r
+  growth.innerText=c+"%"
+},200)
+
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+</script>
+
+</body>
+</html>

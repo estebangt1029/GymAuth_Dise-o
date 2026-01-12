@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Clientes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.filters{
+  display:flex;
+  gap:10px;
+  margin-bottom:16px;
+}
+.filter{
+  padding:10px 14px;
+  background:#111827;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+}
+.filter.active{
+  background:var(--primary);
+  color:#000;
+  font-weight:bold;
+}
+
+/* Client Card */
+.client{
+  background:var(--card);
+  padding:14px;
+  border-radius:16px;
+  margin-bottom:12px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.client-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.status{
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:10px;
+}
+.ok{background:rgba(0,245,160,.15);color:var(--primary)}
+.warn{background:rgba(245,158,11,.15);color:var(--warning)}
+.danger{background:rgba(239,68,68,.15);color:var(--danger)}
+
+.meta{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:10px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+.actions button{
+  flex:1;
+  background:#111827;
+  border:none;
+  border-radius:10px;
+  padding:10px;
+  color:white;
+  cursor:pointer;
+}
+.actions .primary{
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  color:#000;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Clientes</h2>
+  <span>143</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a class="active">👥 Clientes</a>
+  <a href="stats.html">📊 Stats</a>
+  <a href="automations.html">⚡ Automatizar</a>
+  <a href="challenges.html">🔥 Retos</a>
+  <a href="settings.html">⚙️ Ajustes</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<div class="filters">
+  <div class="filter active">Todos</div>
+  <div class="filter">🟢 Activos</div>
+  <div class="filter">🟡 En riesgo</div>
+  <div class="filter">🔴 Críticos</div>
+</div>
+
+<!-- CLIENT -->
+<div class="client">
+  <div class="client-top">
+    <b>Ana</b>
+    <span class="status ok">Activo</span>
+  </div>
+
+  <div class="meta">
+    <div>🔥 Racha 12</div>
+    <div>📅 Hoy</div>
+    <div>📈 98%</div>
+    <div>⭐ Nivel 9</div>
+  </div>
+
+  <div class="actions">
+    <button onclick="openClient()">👁 Ver</button>
+    <button>✏️ Editar</button>
+    <button class="primary">⚡ Acción</button>
+  </div>
+</div>
+
+<div class="client">
+  <div class="client-top">
+    <b>Juan</b>
+    <span class="status danger">Crítico</span>
+  </div>
+
+  <div class="meta">
+    <div>🔥 Racha 0</div>
+    <div>📅 6 días</div>
+    <div>📈 42%</div>
+    <div>⭐ Nivel 3</div>
+  </div>
+
+  <div class="actions">
+    <button>👁 Ver</button>
+    <button>✏️ Editar</button>
+    <button class="primary">⚡ Acción</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+
+function openClient(){
+  window.location="clientview.html"
+}
+</script>
+
+</body>
+</html>

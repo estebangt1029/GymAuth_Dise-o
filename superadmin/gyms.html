@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Gyms</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --success:#22c55e;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOPBAR */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.05);
+  margin-bottom:16px;
+}
+
+/* Gym row */
+.gym{
+  background:#111827;
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.name{font-weight:bold}
+.plan{
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:10px;
+}
+.plan.free{background:#1f2937;color:#9ca3af}
+.plan.pro{background:#1e3a8a;color:#93c5fd}
+.plan.elite{background:#064e3b;color:#6ee7b7}
+
+.meta{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:10px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+.btn{
+  flex:1;
+  border:none;
+  border-radius:10px;
+  padding:10px;
+  font-size:12px;
+  cursor:pointer;
+}
+.btn.edit{background:#1e40af;color:white}
+.btn.suspend{background:#7f1d1d;color:white}
+.btn.activate{background:#065f46;color:white}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Gyms</h2>
+  <span>SuperAdmin</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a class="active">🏋️ Gyms</a>
+  <a href="users.html">👥 Usuarios</a>
+  <a href="billing.html">💳 Billing</a>
+  <a href="system.html">📊 Sistema</a>
+  <a href="settings.html">⚙️ Configuración</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+  <div class="card">
+    <h3>🏋️ Gyms registrados</h3><br>
+
+    <div class="gym">
+      <div class="top">
+        <div class="name">Elite Gym</div>
+        <div class="plan elite">Elite</div>
+      </div>
+      <div class="meta">
+        <div>👥 432 usuarios</div>
+        <div>💰 $1200 / mes</div>
+        <div>📅 Pago activo</div>
+      </div>
+      <div class="actions">
+        <button class="btn edit">Editar</button>
+        <button class="btn suspend">Suspender</button>
+      </div>
+    </div>
+
+    <div class="gym">
+      <div class="top">
+        <div class="name">IronHouse</div>
+        <div class="plan pro">Pro</div>
+      </div>
+      <div class="meta">
+        <div>👥 388 usuarios</div>
+        <div>💰 $700 / mes</div>
+        <div>⚠️ Excedido</div>
+      </div>
+      <div class="actions">
+        <button class="btn edit">Cambiar plan</button>
+        <button class="btn suspend">Suspender</button>
+      </div>
+    </div>
+
+    <div class="gym">
+      <div class="top">
+        <div class="name">PowerGym</div>
+        <div class="plan pro">Pro</div>
+      </div>
+      <div class="meta">
+        <div>👥 312 usuarios</div>
+        <div>💰 $700 / mes</div>
+        <div>❌ Pago vencido</div>
+      </div>
+      <div class="actions">
+        <button class="btn edit">Reintentar cobro</button>
+        <button class="btn suspend">Bloquear</button>
+      </div>
+    </div>
+
+    <div class="gym">
+      <div class="top">
+        <div class="name">BeastMode</div>
+        <div class="plan free">Free</div>
+      </div>
+      <div class="meta">
+        <div>👥 120 usuarios</div>
+        <div>💰 $0</div>
+        <div>🆕 Nuevo</div>
+      </div>
+      <div class="actions">
+        <button class="btn edit">Upgrade</button>
+        <button class="btn activate">Activar</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Configuración del Sistema</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+input,select{
+  width:100%;
+  background:#111827;
+  border:none;
+  border-radius:10px;
+  padding:10px;
+  color:white;
+}
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+}
+.btn{
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  border:none;
+  padding:14px;
+  border-radius:12px;
+  font-weight:bold;
+}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Configuración</h2>
+  <span>SuperAdmin</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="gyms.html">🏋️ Gyms</a>
+  <a href="users.html">👥 Usuarios</a>
+  <a href="billing.html">💳 Billing</a>
+  <a href="system.html">📊 Sistema</a>
+  <a class="active">⚙️ Configuración</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<!-- Planes -->
+<div class="card">
+  <h3>💳 Planes</h3><br>
+
+  <div class="row">
+    <input placeholder="Plan" value="Basic">
+    <input type="number" placeholder="Precio ($)" value="49">
+    <input type="number" placeholder="Usuarios máx" value="50">
+  </div><br>
+
+  <div class="row">
+    <input placeholder="Plan" value="Pro">
+    <input type="number" placeholder="Precio ($)" value="99">
+    <input type="number" placeholder="Usuarios máx" value="200">
+  </div><br>
+
+  <div class="row">
+    <input placeholder="Plan" value="Elite">
+    <input type="number" placeholder="Precio ($)" value="199">
+    <input type="number" placeholder="Usuarios máx" value="1000">
+  </div>
+</div>
+
+<!-- Features -->
+<div class="card">
+  <h3>🧩 Funciones por plan</h3><br>
+
+  <div class="row">
+    <select>
+      <option>Basic</option>
+      <option>Pro</option>
+      <option>Elite</option>
+    </select>
+    <input placeholder="Función (ej: WhatsApp)">
+    <select>
+      <option>Activado</option>
+      <option>Bloqueado</option>
+    </select>
+  </div>
+
+  <br>
+  <button class="btn">➕ Añadir función</button>
+</div>
+
+<!-- System limits -->
+<div class="card">
+  <h3>🚧 Límites globales</h3><br>
+
+  <div class="row">
+    <input type="number" value="5">
+    <input type="number" value="10000">
+    <input type="number" value="50">
+  </div>
+  <div class="small">Gyms gratis · Usuarios máx por gym · Requests/min</div>
+</div>
+
+<!-- Branding -->
+<div class="card">
+  <h3>🎨 Branding por defecto</h3><br>
+  <input placeholder="Nombre plataforma" value="GymAuth"><br><br>
+  <input placeholder="Color principal" value="#00f5a0"><br><br>
+  <input placeholder="Dominio base" value="app.gymauth.com">
+</div>
+
+<!-- Save -->
+<div class="card">
+  <button class="btn" onclick="save()">💾 Guardar configuración</button>
+  <p class="small" id="msg"></p>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+function save(){
+  msg.innerText="✅ Configuración global guardada. Todos los gyms se actualizarán."
+}
+</script>
+
+</body>
+</html>

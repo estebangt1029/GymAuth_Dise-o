@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Cliente</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.05);
+  margin-bottom:16px;
+}
+
+.profile{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+.avatar{
+  width:70px;height:70px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#8b5cf6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:10px;
+}
+
+.field{
+  background:#111827;
+  padding:12px;
+  border-radius:12px;
+  font-size:14px;
+}
+
+/* Buttons */
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.actions button{
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#111827;
+  color:white;
+  cursor:pointer;
+}
+.actions .primary{
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  color:#000;font-weight:bold;
+}
+.actions .danger{
+  background:rgba(239,68,68,.2);
+  color:var(--danger);
+}
+
+/* Log */
+.log{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Cliente</h2>
+  <span>🟡</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="clients.html" class="active">👥 Clientes</a>
+  <a href="stats.html">📊 Stats</a>
+  <a href="automations.html">⚡ Automatizar</a>
+  <a href="challenges.html">🔥 Retos</a>
+  <a href="settings.html">⚙️ Ajustes</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<div class="card profile">
+  <div class="avatar">J</div>
+  <div>
+    <h3>Juan</h3>
+    <p style="color:var(--muted)">Objetivo: Pérdida de grasa</p>
+    <p style="color:#ef4444">🔴 6 días sin entrenar</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>📊 Métricas</h3>
+  <div class="grid">
+    <div class="field">Peso: <b>92 kg</b></div>
+    <div class="field">Altura: <b>1.78 m</b></div>
+    <div class="field">Racha: <b>0 días</b></div>
+    <div class="field">Nivel: <b>3</b></div>
+    <div class="field">Progreso: <b>42%</b></div>
+    <div class="field">Último entreno: <b>Hace 6 días</b></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>⚙️ Acciones rápidas</h3>
+  <div class="actions">
+    <button class="primary" onclick="msg()">📩 Enviar mensaje</button>
+    <button onclick="edit()">✏️ Editar cliente</button>
+    <button onclick="reset()">🔥 Reset racha</button>
+    <button class="danger" onclick="block()">⛔ Bloquear</button>
+  </div>
+  <div class="log" id="log"></div>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+
+function msg(){log.innerText="📩 Mensaje enviado por WhatsApp"}
+function edit(){log.innerText="✏️ Cliente actualizado"}
+function reset(){log.innerText="🔥 Racha reiniciada"}
+function block(){log.innerText="⛔ Cliente bloqueado"}
+</script>
+
+</body>
+</html>

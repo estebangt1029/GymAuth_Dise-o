@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Billing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --success:#22c55e;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOPBAR */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+.big{font-size:28px;color:var(--primary);font-weight:bold}
+.label{color:var(--muted);font-size:13px}
+
+.gym{
+  background:#111827;
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+.badge{
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:10px;
+}
+.paid{background:#065f46;color:#6ee7b7}
+.due{background:#7f1d1d;color:#fecaca}
+.trial{background:#1e3a8a;color:#93c5fd}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Billing</h2>
+  <span>SuperAdmin</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="gyms.html">🏋️ Gyms</a>
+  <a href="users.html">👥 Usuarios</a>
+  <a class="active">💳 Billing</a>
+  <a href="system.html">📊 Sistema</a>
+  <a href="settings.html">⚙️ Configuración</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<div class="grid">
+  <div class="card">
+    <div class="big">$12,480</div>
+    <div class="label">Ingresos este mes</div>
+  </div>
+  <div class="card">
+    <div class="big">38</div>
+    <div class="label">Gyms pagando</div>
+  </div>
+  <div class="card">
+    <div class="big">5</div>
+    <div class="label">Gyms en trial</div>
+  </div>
+  <div class="card">
+    <div class="big">$1,240</div>
+    <div class="label">Pagos pendientes</div>
+  </div>
+</div>
+
+<br>
+
+<div class="card">
+  <h3>🏋️ Gyms & Pagos</h3><br>
+
+  <div class="gym">
+    <div class="row">
+      <strong>Elite Gym</strong>
+      <span class="badge paid">Pagado</span>
+    </div>
+    <div class="row"><span>Plan:</span><span>Pro</span></div>
+    <div class="row"><span>Usuarios:</span><span>143</span></div>
+    <div class="row"><span>Factura:</span><span>$320</span></div>
+  </div>
+
+  <div class="gym">
+    <div class="row">
+      <strong>IronHouse</strong>
+      <span class="badge due">Debe</span>
+    </div>
+    <div class="row"><span>Plan:</span><span>Pro</span></div>
+    <div class="row"><span>Usuarios:</span><span>98</span></div>
+    <div class="row"><span>Factura:</span><span>$220</span></div>
+  </div>
+
+  <div class="gym">
+    <div class="row">
+      <strong>PowerGym</strong>
+      <span class="badge trial">Trial</span>
+    </div>
+    <div class="row"><span>Plan:</span><span>Starter</span></div>
+    <div class="row"><span>Usuarios:</span><span>37</span></div>
+    <div class="row"><span>Fin trial:</span><span>4 días</span></div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+</script>
+
+</body>
+</html>

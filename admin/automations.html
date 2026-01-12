@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Automatizaciones</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+/* Toggle */
+.switch{
+  width:50px;
+  height:26px;
+  background:#111827;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+}
+.switch span{
+  width:22px;
+  height:22px;
+  background:white;
+  border-radius:50%;
+  position:absolute;
+  top:2px;
+  left:2px;
+  transition:.3s;
+}
+.switch.active{background:linear-gradient(135deg,var(--primary),#38f9d7);}
+.switch.active span{left:26px}
+
+/* Inputs */
+select, input{
+  width:100%;
+  background:#111827;
+  border:none;
+  border-radius:10px;
+  padding:10px;
+  color:white;
+  margin-bottom:10px;
+}
+
+.btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  border:none;
+  padding:14px;
+  border-radius:12px;
+  font-weight:bold;
+}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Automatizaciones</h2>
+  <span>⚡</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="admin.html">🏠 Dashboard</a>
+  <a href="clients.html">👥 Clientes</a>
+  <a href="stats.html">📊 Stats</a>
+  <a class="active">⚡ Automatizar</a>
+  <a href="settings.html">⚙️ Ajustes</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<div class="card">
+  <h3>⚙ Automatizaciones activas</h3><br>
+
+  <div class="row">
+    <span>Si no entrena 3 días → WhatsApp</span>
+    <div class="switch active" onclick="toggle(this)"><span></span></div>
+  </div>
+
+  <div class="row">
+    <span>Si completa un reto → Felicitar</span>
+    <div class="switch active" onclick="toggle(this)"><span></span></div>
+  </div>
+
+  <div class="row">
+    <span>Si pierde racha → Avisar admin</span>
+    <div class="switch" onclick="toggle(this)"><span></span></div>
+  </div>
+
+</div>
+
+<div class="card">
+  <h3>➕ Crear nueva automatización</h3><br>
+
+  <div class="small">CUANDO…</div>
+  <select>
+    <option>Un cliente no entrena X días</option>
+    <option>Completa un logro</option>
+    <option>Falla una rutina</option>
+    <option>Nuevo cliente</option>
+  </select>
+
+  <div class="small">ENTONCES…</div>
+  <select>
+    <option>Enviar WhatsApp</option>
+    <option>Enviar Email</option>
+    <option>Notificar Admin</option>
+    <option>Asignar reto</option>
+  </select>
+
+  <input placeholder="Mensaje o acción…">
+
+  <button class="btn">Crear automatización</button>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+function toggle(el){
+ el.classList.toggle("active")
+}
+</script>
+
+</body>
+</html>

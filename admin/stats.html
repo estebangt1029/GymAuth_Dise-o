@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Stats</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* Top */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* Sidebar */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:10}
+
+/* UI */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.05);
+  margin-bottom:16px;
+}
+
+.big{
+  font-size:32px;
+  font-weight:bold;
+  color:var(--primary);
+}
+.label{color:var(--muted);font-size:14px}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+/* Bars */
+.bar{
+  height:10px;
+  background:#111827;
+  border-radius:6px;
+  overflow:hidden;
+  margin-top:8px;
+}
+.bar span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+}
+
+/* Trend */
+.trend{
+  font-size:14px;
+  margin-top:4px;
+}
+.up{color:var(--primary)}
+.down{color:var(--danger)}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Stats del Gym</h2>
+  <span>📊</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a href="clients.html">👥 Clientes</a>
+  <a href="stats.html" class="active">📊 Stats</a>
+  <a href="automations.html">⚡ Automatizar</a>
+  <a href="challenges.html">🔥 Retos</a>
+  <a href="settings.html">⚙️ Ajustes</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<div class="grid">
+  <div class="card">
+    <div class="big">87%</div>
+    <div class="label">Retención mensual</div>
+    <div class="trend up">▲ +4%</div>
+  </div>
+
+  <div class="card">
+    <div class="big">5.2</div>
+    <div class="label">Entrenos promedio / semana</div>
+    <div class="trend up">▲ +0.6</div>
+  </div>
+
+  <div class="card">
+    <div class="big">61%</div>
+    <div class="label">Clientes activos</div>
+    <div class="trend down">▼ -3%</div>
+  </div>
+
+  <div class="card">
+    <div class="big">42%</div>
+    <div class="label">Progreso promedio</div>
+    <div class="trend up">▲ +7%</div>
+  </div>
+</div>
+
+<br>
+
+<div class="card">
+  <h3>🔥 Uso del gym</h3>
+  <div class="label">Capacidad utilizada</div>
+  <div class="bar"><span style="width:72%"></span></div>
+</div>
+
+<div class="card">
+  <h3>📉 Riesgo de abandono</h3>
+  <div class="label">Clientes con más de 5 días sin entrenar</div>
+  <div class="bar"><span style="width:38%;background:var(--danger)"></span></div>
+  <div class="trend down">38% en riesgo</div>
+</div>
+
+<div class="card">
+  <h3>🏆 Impacto de retos</h3>
+  <div class="label">Clientes participando</div>
+  <div class="bar"><span style="width:64%"></span></div>
+  <div class="trend up">▲ Retención +12%</div>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+ let s=sidebar,o=overlay
+ let open=s.style.left=="0px"
+ s.style.left=open?"-260px":"0px"
+ o.style.display=open?"none":"block"
+}
+</script>
+
+</body>
+</html>

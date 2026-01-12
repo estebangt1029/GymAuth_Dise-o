@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Smart Gym OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --panel:#0d1220;
+  --card:#111833;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+
+body{
+  background:
+    radial-gradient(circle at 20% 20%, #0b1530 0%, transparent 40%),
+    radial-gradient(circle at 80% 0%, #062a24 0%, transparent 40%),
+    #05060b;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  padding:16px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(5,6,11,.85);
+  backdrop-filter: blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  z-index:10;
+}
+nav h1{
+  color:var(--primary);
+  font-weight:800;
+  letter-spacing:.5px;
+}
+nav button{
+  background:linear-gradient(135deg,var(--primary),#3dffd0);
+  border:none;
+  padding:10px 22px;
+  border-radius:999px;
+  font-weight:700;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  padding:120px 24px 60px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:48px;
+}
+.hero h2{
+  font-size:42px;
+  line-height:1;
+  font-weight:900;
+}
+.hero span{
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{
+  margin:24px 0;
+  color:var(--muted);
+  font-size:18px;
+}
+.hero button{
+  background:linear-gradient(135deg,var(--accent),#8b5cf6);
+  border:none;
+  width:100%;
+  padding:16px;
+  border-radius:14px;
+  font-size:18px;
+}
+
+/* MOCKUP */
+.mockup{
+  background:linear-gradient(180deg,#0b1024,#06080f);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 40px 80px rgba(0,0,0,.7);
+}
+
+.kpis{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.kpi{
+  background:var(--card);
+  border-radius:16px;
+  padding:20px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.kpi h3{
+  font-size:28px;
+  color:var(--primary);
+}
+
+/* SECTIONS */
+section{padding:80px 24px;}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+}
+
+.card{
+  background:linear-gradient(180deg,#0c1226,#080b14);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:20px;
+  padding:28px;
+}
+
+/* CTA */
+.cta{
+  text-align:center;
+}
+.cta h2{font-size:36px;}
+.cta button{
+  margin-top:24px;
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+  border:none;
+  width:100%;
+  padding:18px;
+  border-radius:999px;
+  font-size:20px;
+}
+
+/* FOOTER */
+footer{
+  padding:40px 24px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid rgba(255,255,255,.05);
+}
+
+/* DESKTOP */
+@media(min-width:900px){
+  nav{padding:18px 50px;}
+  .hero{
+    grid-template-columns:1.1fr .9fr;
+    padding:160px 60px 100px;
+  }
+  .hero h2{font-size:72px;}
+  .hero button{width:auto;}
+  .kpis{grid-template-columns:repeat(3,1fr);}
+  .grid{grid-template-columns:repeat(3,1fr);}
+  section{padding:120px 60px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>GymAuth</h1>
+  <button onclick="goLogin()">Login</button>
+</nav>
+
+<div class="hero">
+  <div>
+    <h2>Convierte tu gym en una <span>máquina de progreso</span></h2>
+    <p>Automatiza seguimiento, motivación y retención usando datos y gamificación.</p>
+    <button onclick="goLogin()">Entrar a GymAuth</button>
+  </div>
+
+  <div class="mockup">
+    <div class="kpis">
+      <div class="kpi"><h3 id="a1">0</h3><p>Alumnos</p></div>
+      <div class="kpi"><h3 id="a2">0%</h3><p>Retención</p></div>
+      <div class="kpi"><h3 id="a3">0%</h3><p>Progreso</p></div>
+      <div class="kpi"><h3 id="a4">0</h3><p>Mensajes</p></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>Tu gimnasio con cerebro</h2>
+  <div class="grid">
+    <div class="card">🏋 Seguimiento por ejercicio</div>
+    <div class="card">📊 Estadísticas en tiempo real</div>
+    <div class="card">🏆 Rankings y niveles</div>
+    <div class="card">🤖 Automatización</div>
+    <div class="card">📱 App para atletas</div>
+    <div class="card">💰 Más ingresos</div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Haz que tus clientes no abandonen</h2>
+  <button onclick="goLogin()">Comenzar ahora</button>
+</section>
+
+<footer>GymAuth © 2026</footer>
+
+<script>
+function goLogin(){location.href="auth/login.html";}
+let x=0,y=0,z=0,w=0;
+setInterval(()=>{
+  if(x<1240)x+=10;
+  if(y<92)y+=1;
+  if(z<78)z+=1;
+  if(w<3840)w+=40;
+  a1.innerText=x;
+  a2.innerText=y+"%";
+  a3.innerText=z+"%";
+  a4.innerText=w;
+},40);
+</script>
+
+</body>
+</html>

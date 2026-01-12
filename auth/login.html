@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 20% 20%, #0b1530 0%, transparent 40%),
+    radial-gradient(circle at 80% 0%, #062a24 0%, transparent 40%),
+    var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text);
+}
+
+.container{
+  background:linear-gradient(180deg,#0c1226,#070a12);
+  padding:50px;
+  border-radius:28px;
+  width:100%;
+  max-width:420px;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 0 60px rgba(0,0,0,.8);
+}
+
+h1{
+  text-align:center;
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+p{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:40px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin-bottom:16px;
+  border-radius:12px;
+  border:none;
+  background:#0b1024;
+  color:white;
+  font-size:16px;
+}
+
+button{
+  width:100%;
+  padding:16px;
+  background:linear-gradient(135deg,var(--accent),#8b5cf6);
+  border:none;
+  border-radius:14px;
+  font-size:18px;
+  margin-top:10px;
+  color:white;
+}
+
+.demo{
+  margin-top:20px;
+  font-size:14px;
+  color:var(--muted);
+}
+.demo span{
+  color:var(--primary);
+  display:block;
+  margin-top:5px;
+}
+.error{
+  color:#ef4444;
+  margin-top:10px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>GymAuth</h1>
+  <p>Accede a tu plataforma</p>
+
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Contraseña">
+  <button onclick="login()">Entrar</button>
+
+  <div class="demo">
+    Usuarios demo:
+    <span>super@gymauth.com</span>
+    <span>gym@ironfit.com</span>
+    <span>alumno@ironfit.com</span>
+    Contraseña: <span>1234</span>
+  </div>
+
+  <div class="error" id="error"></div>
+</div>
+
+<script>
+const users=[
+  {email:"super@gymauth.com",pass:"1234",role:"superadmin"},
+  {email:"gym@ironfit.com",pass:"1234",role:"gym"},
+  {email:"alumno@ironfit.com",pass:"1234",role:"alumno"}
+];
+
+function login(){
+  const email=document.getElementById("email").value;
+  const pass=document.getElementById("password").value;
+
+  const user=users.find(u=>u.email===email && u.pass===pass);
+
+  if(!user){
+    error.innerText="Credenciales incorrectas";
+    return;
+  }
+
+  if(user.role==="superadmin") location.href="../superadmin/dashboard.html";
+  if(user.role==="gym") location.href="../admin/dashboard.html";
+  if(user.role==="alumno") location.href="../client/dashboard.html";
+}
+</script>
+
+</body>
+</html>

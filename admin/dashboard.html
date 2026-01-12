@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOP BAR */
+.topbar{
+  background:#0b1024;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.topbar h2{color:var(--primary);}
+.menu-btn{background:none;border:none;color:white;font-size:22px}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;
+  top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar .active{
+  background:#0d1220;
+  color:var(--primary);
+}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  z-index:10;
+}
+
+/* CONTENT */
+.section{padding:20px;}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+.big{
+  font-size:28px;
+  color:var(--primary);
+  font-weight:bold;
+}
+
+.label{color:var(--muted);font-size:14px}
+
+/* Alerts */
+.alert{
+  background:#111827;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+}
+.alert.danger{border-left:4px solid var(--danger)}
+.alert.warn{border-left:4px solid var(--warning)}
+
+/* List */
+.row{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>GymAuth Admin</h2>
+  <span>🏋 Elite Gym</span>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a class="active">🏠 Dashboard</a>
+  <a href="clients.html">👥 Clientes</a>
+  <a href="stats.html">📊 Stats</a>
+  <a href="automations.html">⚡ Automatizar</a>
+  <a href="settings.html">⚙️ Ajustes</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+  <!-- Overview -->
+  <div class="grid">
+    <div class="card">
+      <div class="big" id="clients">0</div>
+      <div class="label">Clientes activos</div>
+    </div>
+    <div class="card">
+      <div class="big" id="workouts">0</div>
+      <div class="label">Entrenos hoy</div>
+    </div>
+    <div class="card">
+      <div class="big" id="retention">0%</div>
+      <div class="label">Retención</div>
+    </div>
+    <div class="card">
+      <div class="big">$<span id="revenue">0</span></div>
+      <div class="label">Ingresos estimados</div>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Alerts -->
+  <div class="card">
+    <h3>⚠️ Alertas</h3><br>
+    <div class="alert danger">
+      <span>Juan (4 días sin entrenar)</span>
+      <span>🔥 Enviar mensaje</span>
+    </div>
+    <div class="alert warn">
+      <span>Laura perderá su racha mañana</span>
+      <span>⏳</span>
+    </div>
+    <div class="alert">
+      <span>Nuevo cliente: Carlos</span>
+      <span>🆕</span>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Ranking -->
+  <div class="card">
+    <h3>🏆 Top 5 del Gym</h3><br>
+    <div class="row">Ana <span>98%</span></div>
+    <div class="row">Carlos <span>92%</span></div>
+    <div class="row">Diego <span>88%</span></div>
+    <div class="row">Laura <span>83%</span></div>
+    <div class="row">Juan <span>70%</span></div>
+  </div>
+
+  <br>
+
+  <!-- Challenges -->
+  <div class="card">
+    <h3>🔥 Retos activos</h3><br>
+    <div class="row">Racha 30 días <span>14 personas</span></div>
+    <div class="row">Bench 100kg <span>6 personas</span></div>
+    <div class="row">Pérdida grasa <span>11 personas</span></div>
+  </div>
+
+</div>
+
+<script>
+let c=143,w=89,r=87,rev=4200
+
+setInterval(()=>{
+  clients.innerText=c
+  workouts.innerText=w
+  retention.innerText=r+"%"
+  revenue.innerText=rev
+},200)
+
+function toggleMenu(){
+  let s=sidebar,o=overlay
+  let open=s.style.left=="0px"
+  s.style.left=open?"-260px":"0px"
+  o.style.display=open?"none":"block"
+}
+</script>
+
+</body>
+</html>

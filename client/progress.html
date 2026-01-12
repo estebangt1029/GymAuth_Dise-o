@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>GymAuth – Progreso</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060b;
+  --card:#0d1220;
+  --primary:#00f5a0;
+  --accent:#6d7cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* TOPBAR */
+.topbar{
+  background:#0b1024;
+  padding:16px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.menu-btn{background:none;border:none;color:white;font-size:22px;}
+.topbar h2{color:var(--primary);}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:0;left:-260px;
+  width:260px;height:100%;
+  background:#070b18;
+  padding:20px;
+  transition:.3s;
+  z-index:20;
+}
+.sidebar h3{color:var(--primary);margin-bottom:20px;}
+.sidebar a{
+  display:block;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  color:var(--text);
+  text-decoration:none;
+}
+.sidebar a:hover{background:#0d1220;}
+.sidebar .active{background:#0d1220;color:var(--primary);}
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  z-index:10;
+}
+
+/* CONTENT */
+.section{padding:20px;}
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+/* BARS */
+.bar{
+  background:#111827;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:6px;
+}
+.bar span{
+  display:block;
+  height:14px;
+  background:linear-gradient(135deg,var(--primary),#38f9d7);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+/* HISTORY */
+.day{
+  background:#111827;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+}
+.ok{color:var(--primary);}
+.fail{color:#f87171;}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h2>Progreso</h2>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h3>GymAuth</h3>
+  <a href="dashboard.html">🏠 Dashboard</a>
+  <a class="active">📊 Progreso</a>
+  <a href="workouts.html">🏋 Entrenos</a>
+  <a href="ranking.html">🏆 Ranking</a>
+  <a href="achievements.html">🏅 Logros</a>
+  <a href="profile.html">👤 Perfil</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="section">
+
+<div class="card">
+  <h3>📉 Peso corporal</h3>
+  <p>70.0 kg → <b>74.2 kg</b></p>
+  <div class="bar"><span style="width:82%"></span></div>
+</div>
+
+<div class="card">
+  <h3>💪 Fuerza total</h3>
+  <p>1200 → <b>1350</b></p>
+  <div class="bar"><span style="width:78%"></span></div>
+</div>
+
+<div class="card">
+  <h3>🔥 Fuerza por levantamiento</h3>
+  <div class="grid">
+    <div>
+      Bench Press
+      <div class="bar"><span style="width:70%"></span></div>
+      90 kg
+    </div>
+    <div>
+      Squat
+      <div class="bar"><span style="width:82%"></span></div>
+      140 kg
+    </div>
+    <div>
+      Deadlift
+      <div class="bar"><span style="width:90%"></span></div>
+      180 kg
+    </div>
+    <div>
+      Overhead Press
+      <div class="bar"><span style="width:65%"></span></div>
+      60 kg
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>📅 Últimos entrenamientos</h3>
+  <div class="grid">
+    <div class="day ok">Lun ✔</div>
+    <div class="day ok">Mar ✔</div>
+    <div class="day ok">Mié ✔</div>
+    <div class="day fail">Jue ✖</div>
+    <div class="day ok">Vie ✔</div>
+    <div class="day ok">Sáb ✔</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+  let s=document.getElementById("sidebar");
+  let o=document.getElementById("overlay");
+  let open=s.style.left==="0px";
+  s.style.left=open?"-260px":"0px";
+  o.style.display=open?"none":"block";
+}
+</script>
+
+</body>
+</html>
